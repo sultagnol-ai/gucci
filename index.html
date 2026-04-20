@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLANCHE_SHOPPING</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+/* HEADER ORANGE */
+header {
+    background: #ff6600;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+/* PRODUITS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+button {
+    background: green;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* PANIER EN BAS */
+#cart {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.pay-btn {
+    width: 100%;
+    background: green;
+    font-size: 16px;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>BLANCHE_SHOPPING</h1>
+    <p>Bienvenue à ma boutique en ligne</p>
+</header>
+
+<div class="container">
+    <h2>Produits</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" alt="">
+            <h3>T-Shirt</h3>
+            <p>5000 FCFA</p>
+            <button onclick="addToCart('T-Shirt',5000)">Ajouter</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="">
+            <h3>Chaussure Nike</h3>
+            <p>15000 FCFA</p>
+            <button onclick="addToCart('Chaussure Nike',15000)">Ajouter</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246" alt="">
+            <h3>Jean Slim</h3>
+            <p>12000 FCFA</p>
+            <button onclick="addToCart('Jean Slim',12000)">Ajouter</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- PANIER EN BAS -->
+<div id="cart">
+    <h3>🛒 Panier</h3>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: <span id="total">0</span> FCFA</strong></p>
+
+    <h4>Vos informations</h4>
+    <input id="nom" placeholder="Nom">
+    <input id="ville" placeholder="Ville">
+    <input id="adresse" placeholder="Adresse">
+
+    <button class="pay-btn" onclick="commander()">Commander</button>
+</div>
+
+<script>
+let panier = [];
+
+function addToCart(nom, prix) {
+    panier.push({nom, prix});
+    afficherPanier();
+}
+
+function afficherPanier() {
+    let list = document.getElementById("cart-items");
+    list.innerHTML = "";
+    let total = 0;
+
+    panier.forEach((item, index) => {
+        total += item.prix;
+        list.innerHTML += `
+        <li>
+            ${item.nom} - ${item.prix} FCFA 
+            <button onclick="supprimer(${index})">X</button>
+        </li>`;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function supprimer(index) {
+    panier.splice(index, 1);
+    afficherPanier();
+}
+
+function commander() {
+    let nom = document.getElementById("nom").value;
+    let adresse = document.getElementById("adresse").value;
+
+    if(panier.length === 0){
+        alert("Panier vide !");
+        return;
+    }
+
+    let message = "Commande:\n";
+    panier.forEach(item => {
+        message += "- " + item.nom + " (" + item.prix + " FCFA)\n";
+    });
+
+    message += "\nTotal: " + document.getElementById("total").innerText + " FCFA";
+    message += "\nNom: " + nom;
+    message += "\nPrenom: " + prenom;
+    message += "\nPays: " + pays;
+    message += "\nVille: " + ville;
+    message += "\nAdresse: " + adresse;
+
+    let numero = "237697519040";
+    window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(message));
+}
+</script>
+
+</body>
+</html>
